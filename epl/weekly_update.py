@@ -127,6 +127,9 @@ def main() -> None:
     # Best-effort: a miss keeps the previous file and never fails the weekly run.
     _run([PY, "epl/fetch_team_stats.py", "--season", season])
     _run([PY, "epl/fetch_match_extras.py", "--season", season])  # Match Centre "More match stats"
+    # Idempotent: converts FotMob-only shots saved by the pre-2026-10-13 scraper (flipped
+    # away side, metres not 0-100) before backfill's rebuild reads them.
+    _run([PY, "epl/repair_fotmob_shots.py", "--season", season])
     rc2 = _run([PY, "epl/backfill.py", "--season", season])
 
     pushed = False
