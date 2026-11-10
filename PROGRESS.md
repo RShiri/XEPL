@@ -10,6 +10,7 @@ other, so when you add an entry here, consider adding it there too.
 ## Platform updates & changes
 
 <!-- progress:platform -->
+- **2026-11-10** — Weekly update (2026-27): schedule rc=0, backfill rc=0, pushed=True, took 97s
 - **2026-11-09** — Weekly update (2026-27): schedule rc=0, backfill rc=0, pushed=True, took 29965s
 - **2026-10-13** — Weekly update (2026-27): schedule rc=0, backfill rc=0, pushed=True, took 1633s
 - **2026-09-15** — Shipped xT (per-90, progressive-only) and integrated xgot_core into build_match_details.py/build_players.py, mirroring XLALIGA. Verified live: Bruno Fernandes tops xT-added, Donnarumma tops goals-prevented.
@@ -63,6 +64,7 @@ other, so when you add an entry here, consider adding it there too.
 <!-- progress:scrapes -->
 | When | Season | Trigger | Target | Result | Took | Notes |
 |---|---|---|---|---|---|---|
+| 2026-11-10 09:45 | 2026-27 | backfill.py | 37 match(es) | ✅ 37 saved | 2h 55m | — |
 | 2026-11-10 07:02 | 2026-27 | backfill.py | 0 match(es) | ⚠️ no data | 1s | — |
 | 2026-11-09 06:21 | 2026-27 | backfill.py | 10 match(es) | ✅ 10 saved | 52m 43s | — |
 | 2026-10-27 07:59 | 2026-27 | backfill.py | 10 match(es) | ✅ 10 saved | 59m 12s | — |
