@@ -1691,6 +1691,36 @@ match_id,date,team,opponent,player_id,player,position,started,minutes,goals,assi
 5795485,2026-10-24,Everton,Arsenal,438067,Tyler Dibling,Sub,0,27,0,0,0,0,6.3,0.0,0.09,0,0,18,18,1,24,2,0,0,0,0,0,1,0
 5795485,2026-10-24,Everton,Arsenal,388651,Hayden Hackney,Sub,0,25,0,0,0,0,6.2,0.02,0.01,1,1,18,18,0,21,0,0,0,0,1,0,0,0
 5795485,2026-10-24,Everton,Arsenal,391348,Charly Alcaraz,Sub,0,13,0,0,0,0,5.9,0.08,0.0,1,0,5,3,0,6,1,0,0,0,0,0,0,0
+5795486,2026-10-24,Aston Villa,Manchester City,447570,Zion Suzuki,GK,1,94,0,0,0,0,7.8,0.0,0.0,0,0,45,32,0,55,0,0,0,0,0,1,0,6
+5795486,2026-10-24,Aston Villa,Manchester City,322043,Matty Cash,DR,1,94,0,0,1,0,7.0,0.0,0.0,0,0,22,19,1,46,14,1,0,0,4,2,0,0
+5795486,2026-10-24,Aston Villa,Manchester City,344259,Pau Torres,DC,1,94,0,0,0,0,6.3,0.0,0.0,0,0,60,52,0,64,0,0,0,1,0,3,0,0
+5795486,2026-10-24,Aston Villa,Manchester City,100008,Victor Lindelof,DC,1,94,0,0,0,0,6.5,0.0,0.0,0,0,40,35,0,47,1,1,1,0,0,4,0,0
+5795486,2026-10-24,Aston Villa,Manchester City,384134,Ian Maatsen,DL,1,94,0,0,0,0,6.7,0.09,0.04,2,0,29,23,0,54,6,2,0,1,2,0,1,0
+5795486,2026-10-24,Aston Villa,Manchester City,403693,Joao Gomes,DMC,1,81,0,0,0,0,6.6,0.0,0.0,0,0,27,26,1,38,4,3,0,0,1,1,0,0
+5795486,2026-10-24,Aston Villa,Manchester City,331790,Boubacar Kamara,DMC,1,94,0,0,0,0,7.1,0.0,0.0,0,0,30,27,0,50,8,2,1,0,5,4,0,0
+5795486,2026-10-24,Aston Villa,Manchester City,520919,Alysson,AMR,1,58,0,0,0,0,6.5,0.17,0.0,2,0,8,5,0,23,5,1,2,1,4,0,0,0
+5795486,2026-10-24,Aston Villa,Manchester City,318449,John McGinn,AMC,1,65,0,1,0,0,7.6,0.0,0.26,0,0,12,8,4,28,2,0,1,1,0,2,0,0
+5795486,2026-10-24,Aston Villa,Manchester City,532577,Johan Manzambi,AML,1,65,0,0,1,0,6.7,0.08,0.0,1,0,7,5,0,26,4,0,0,1,0,2,0,0
+5795486,2026-10-24,Aston Villa,Manchester City,426050,Nicolas Jackson,FW,1,81,2,0,0,0,8.5,0.64,0.01,3,2,15,9,0,32,3,1,2,2,1,0,4,0
+5795486,2026-10-24,Aston Villa,Manchester City,260592,Emiliano Buendia,Sub,0,29,0,0,1,0,5.7,0.0,0.0,0,0,5,4,0,11,5,0,0,0,1,0,0,0
+5795486,2026-10-24,Aston Villa,Manchester City,535536,Ibrahim Mbaye,Sub,0,36,0,1,0,0,6.7,0.0,0.07,0,0,3,2,1,8,0,0,0,0,0,1,1,0
+5795486,2026-10-24,Aston Villa,Manchester City,115519,Leon Goretzka,Sub,0,13,0,0,0,0,6.0,0.0,0.0,0,0,3,2,0,5,0,0,0,0,1,1,0,0
+5795486,2026-10-24,Aston Villa,Manchester City,555332,Brian Madjo,Sub,0,13,0,0,1,0,6.0,0.0,0.0,0,0,4,3,0,9,0,0,1,0,1,0,0,0
+5795486,2026-10-24,Aston Villa,Manchester City,92547,Ross Barkley,Sub,0,29,0,0,0,0,6.1,0.0,0.0,0,0,4,2,0,6,0,0,1,0,1,1,0,0
+5795486,2026-10-24,Manchester City,Aston Villa,262515,Gianluigi Donnarumma,GK,1,94,0,0,0,0,4.9,0.0,0.0,0,0,13,13,0,19,0,0,0,0,0,1,0,0
+5795486,2026-10-24,Manchester City,Aston Villa,493206,Abdukodir Khusanov,DR,1,94,0,0,0,0,8.0,0.04,0.06,1,1,68,62,0,93,8,2,0,1,4,5,0,0
+5795486,2026-10-24,Manchester City,Aston Villa,313171,Ruben Dias,DC,1,94,0,0,0,0,6.3,0.0,0.0,0,0,84,78,0,91,0,2,2,0,3,2,0,0
+5795486,2026-10-24,Manchester City,Aston Villa,374631,Marc Guehi,DC,1,45,0,0,1,0,5.1,0.0,0.0,0,0,33,32,0,38,0,1,0,0,1,3,0,0
+5795486,2026-10-24,Manchester City,Aston Villa,402664,Josko Gvardiol,DL,1,94,0,0,0,0,7.1,0.81,0.06,3,2,45,41,2,69,3,3,2,0,2,2,1,0
+5795486,2026-10-24,Manchester City,Aston Villa,369430,Enzo Fernandez,DMC,1,94,0,0,0,0,6.3,0.06,0.26,1,0,81,78,2,97,2,0,0,0,0,0,2,0
+5795486,2026-10-24,Manchester City,Aston Villa,402596,Elliot Anderson,DMC,1,94,0,0,1,0,7.1,0.0,0.14,0,0,77,73,3,93,2,2,1,3,2,1,0,0
+5795486,2026-10-24,Manchester City,Aston Villa,366116,Iliman Ndiaye,AMR,1,68,0,1,0,0,7.3,0.1,0.36,2,1,29,23,1,56,2,0,0,3,0,0,3,0
+5795486,2026-10-24,Manchester City,Aston Villa,386153,Rayan Cherki,AMC,1,45,0,0,1,0,6.1,0.35,0.02,1,1,21,17,2,29,0,0,0,1,2,0,1,0
+5795486,2026-10-24,Manchester City,Aston Villa,388098,Jeremy Doku,AML,1,94,0,0,0,0,7.8,0.14,0.43,3,0,36,27,2,76,1,0,0,9,0,0,2,0
+5795486,2026-10-24,Manchester City,Aston Villa,315227,Erling Haaland,FW,1,94,1,0,0,0,7.6,0.45,0.0,3,2,7,4,0,16,0,0,3,0,0,1,0,0
+5795486,2026-10-24,Manchester City,Aston Villa,331254,Phil Foden,Sub,0,49,0,0,0,0,6.2,0.04,0.15,1,0,19,19,1,28,1,0,0,0,0,0,0,0
+5795486,2026-10-24,Manchester City,Aston Villa,444791,Rico Lewis,Sub,0,49,0,0,0,0,6.1,0.0,0.0,0,0,21,15,0,34,1,0,0,0,2,0,0,0
+5795486,2026-10-24,Manchester City,Aston Villa,584927,Ryan McAidoo,Sub,0,26,0,0,1,0,6.7,0.0,0.03,0,0,9,6,1,23,0,0,0,4,1,0,0,0
 5795496,2026-10-31,Aston Villa,Fulham,447570,Zion Suzuki,GK,1,95,0,0,0,0,7.1,0.0,0.0,0,0,32,29,0,43,1,0,0,0,0,1,0,4
 5795496,2026-10-31,Aston Villa,Fulham,322043,Matty Cash,DR,1,95,0,0,1,0,6.7,0.0,0.13,0,0,57,47,1,75,3,0,1,0,1,1,0,0
 5795496,2026-10-31,Aston Villa,Fulham,344259,Pau Torres,DC,1,95,0,0,0,0,6.0,0.44,0.01,2,0,69,62,0,81,0,1,1,0,1,4,0,0
