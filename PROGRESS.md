@@ -66,6 +66,7 @@ other, so when you add an entry here, consider adding it there too.
 <!-- progress:scrapes -->
 | When | Season | Trigger | Target | Result | Took | Notes |
 |---|---|---|---|---|---|---|
+| 2026-11-17 08:35 | 2026-27 | backfill.py | 36 match(es) | ✅ 36 saved | 1h 16m | — |
 | 2026-11-10 09:45 | 2026-27 | backfill.py | 37 match(es) | ✅ 37 saved | 2h 55m | — |
 | 2026-11-10 07:02 | 2026-27 | backfill.py | 0 match(es) | ⚠️ no data | 1s | — |
 | 2026-11-09 06:21 | 2026-27 | backfill.py | 10 match(es) | ✅ 10 saved | 52m 43s | — |
