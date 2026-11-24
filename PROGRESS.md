@@ -10,6 +10,7 @@ other, so when you add an entry here, consider adding it there too.
 ## Platform updates & changes
 
 <!-- progress:platform -->
+- **2026-11-17** — Weekly update (2026-27): schedule rc=0, backfill rc=0, pushed=True, took 5737s
 - **2026-11-10** — Weekly update (2026-27): schedule rc=0, backfill rc=0, pushed=True, took 97s
 - **2026-11-09** — Weekly update (2026-27): schedule rc=0, backfill rc=0, pushed=True, took 29965s
 - **2026-10-13** — Pipeline hardening so fewer matches fall back to FotMob alone, and the ones that do keep more: (1) `whoscored_search_match_id` now matches every short form WhoScored uses (`_ws_team_keys`: leeds, brighton, tottenham, hull, bournemouth...) — the full-name-only key is why all 9 FotMob-only 2026-27 matches missed WhoScored; (2) ported XLALIGA's connection-reset handling (`_new_ws_driver`, 3-attempt `whoscored_fetch_match`, per-stage retry in the search); (3) FotMob fallback shots now keep blocked/post outcomes, own goals, stoppage minutes, goal-mouth Y and FotMob's own per-shot fields (`_fotmob`); (4) weekly_update.py runs backfill with `--redo-partial` so partial matches are retried every week, and repair_fotmob_shots.py `--rebuild`.
@@ -66,6 +67,7 @@ other, so when you add an entry here, consider adding it there too.
 <!-- progress:scrapes -->
 | When | Season | Trigger | Target | Result | Took | Notes |
 |---|---|---|---|---|---|---|
+| 2026-11-24 13:50 | 2026-27 | backfill.py | 10 match(es) | ✅ 10 saved | 31m 30s | — |
 | 2026-11-17 08:35 | 2026-27 | backfill.py | 36 match(es) | ✅ 36 saved | 1h 16m | — |
 | 2026-11-10 09:45 | 2026-27 | backfill.py | 37 match(es) | ✅ 37 saved | 2h 55m | — |
 | 2026-11-10 07:02 | 2026-27 | backfill.py | 0 match(es) | ⚠️ no data | 1s | — |
