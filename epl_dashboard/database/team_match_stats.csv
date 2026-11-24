@@ -199,3 +199,23 @@ match_id,date,team,opponent,side,goals,conceded,possession,shots,sot,passes,pass
 5795514,2026-11-08,Chelsea,Sunderland,away,0,1,69,10,5,700,89,1,1,2,8,51,0.66
 5795512,2026-11-08,Manchester United,Aston Villa,home,4,4,56,26,16,551,87,6,3,5,18,51,3.55
 5795512,2026-11-08,Aston Villa,Manchester United,away,4,4,44,12,8,432,85,5,2,11,9,49,2.88
+5795522,2026-11-21,Manchester City,Fulham,home,1,1,58,15,11,639,88,2,2,4,8,46,1.87
+5795522,2026-11-21,Fulham,Manchester City,away,1,1,42,5,5,453,82,1,1,10,11,54,0.74
+5795515,2026-11-21,AFC Bournemouth,Nottingham Forest,home,2,0,51,19,12,492,80,5,3,9,13,50,2.89
+5795515,2026-11-21,Nottingham Forest,AFC Bournemouth,away,0,2,49,18,9,479,75,2,2,10,15,50,1.99
+5795516,2026-11-21,Aston Villa,Sunderland,home,0,0,73,19,9,737,89,1,1,5,15,51,1.03
+5795516,2026-11-21,Sunderland,Aston Villa,away,0,0,27,7,5,282,75,0,0,10,20,49,0.25
+5795518,2026-11-21,Chelsea,Leeds United,home,1,4,57,14,8,593,87,0,0,7,6,56,0.64
+5795518,2026-11-21,Leeds United,Chelsea,away,4,1,43,21,12,441,82,7,4,7,16,44,2.77
+5795519,2026-11-21,Coventry City,Crystal Palace,home,3,2,42,11,10,375,80,4,3,6,12,45,2.06
+5795519,2026-11-21,Crystal Palace,Coventry City,away,2,3,58,15,10,508,81,7,5,8,14,55,1.73
+5795524,2026-11-21,Tottenham Hotspur,Ipswich Town,home,2,0,62,17,11,624,89,3,1,11,17,50,2.65
+5795524,2026-11-21,Ipswich Town,Tottenham Hotspur,away,0,2,38,11,11,383,82,0,0,11,17,50,0.47
+5795523,2026-11-21,Newcastle United,Arsenal,home,2,2,34,12,7,294,73,3,1,3,20,47,1.71
+5795523,2026-11-21,Arsenal,Newcastle United,away,2,2,66,13,5,566,86,4,3,3,7,53,1.49
+5795520,2026-11-22,Hull City,Brighton & Hove Albion,home,2,0,30,11,7,282,56,3,1,11,7,57,1.83
+5795520,2026-11-22,Brighton & Hove Albion,Hull City,away,0,2,70,15,11,645,85,7,7,6,17,43,2.23
+5795521,2026-11-22,Liverpool,Manchester United,home,4,0,63,28,21,625,88,9,6,6,15,49,4.35
+5795521,2026-11-22,Manchester United,Liverpool,away,0,4,37,10,5,369,77,0,0,18,7,51,0.65
+5795517,2026-11-23,Brentford,Everton,home,4,0,72,21,17,824,90,3,2,3,8,42,2.57
+5795517,2026-11-23,Everton,Brentford,away,0,4,28,4,3,322,69,1,1,13,9,58,0.23

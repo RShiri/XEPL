@@ -99,3 +99,13 @@ match_id,date,stage,venue,home,away,home_score,away_score,home_xg,away_xg,xg_est
 5795510,2026-11-08,,Portman Road,Ipswich Town,AFC Bournemouth,1,2,1.26,2.23,0
 5795514,2026-11-08,,Stadium of Light,Sunderland,Chelsea,1,0,2.38,0.66,0
 5795512,2026-11-08,,Old Trafford,Manchester United,Aston Villa,4,4,3.55,2.88,0
+5795522,2026-11-21,,Etihad Stadium,Manchester City,Fulham,1,1,1.87,0.74,0
+5795515,2026-11-21,,Vitality Stadium,AFC Bournemouth,Nottingham Forest,2,0,2.89,1.99,0
+5795516,2026-11-21,,Villa Park,Aston Villa,Sunderland,0,0,1.03,0.25,0
+5795518,2026-11-21,,Stamford Bridge,Chelsea,Leeds United,1,4,0.64,2.77,0
+5795519,2026-11-21,,Coventry Building Society Arena,Coventry City,Crystal Palace,3,2,2.06,1.73,0
+5795524,2026-11-21,,Tottenham Hotspur Stadium,Tottenham Hotspur,Ipswich Town,2,0,2.65,0.47,0
+5795523,2026-11-21,,St. James' Park,Newcastle United,Arsenal,2,2,1.71,1.49,0
+5795520,2026-11-22,,MKM Stadium,Hull City,Brighton & Hove Albion,2,0,1.83,2.23,0
+5795521,2026-11-22,,Anfield,Liverpool,Manchester United,4,0,4.35,0.65,0
+5795517,2026-11-23,,Gtech Community Stadium,Brentford,Everton,4,0,2.57,0.23,0
