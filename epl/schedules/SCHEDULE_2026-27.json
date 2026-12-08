@@ -2,7 +2,7 @@
   "season": "2026-27",
   "competition": "Premier League",
   "fotmob_league_id": "47",
-  "generated_utc": "2026-12-08T05:01:53.724462+00:00",
+  "generated_utc": "2026-12-08T17:08:02.779373+00:00",
   "matches": [
     {
       "fotmob_id": 5795363,
@@ -1553,10 +1553,10 @@
       "away": "Chelsea",
       "home_id": "10203",
       "away_id": "8455",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 3,
+      "away_score": 2,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795531,
@@ -1567,10 +1567,10 @@
       "away": "Coventry City",
       "home_id": "8463",
       "away_id": "8669",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 3,
+      "away_score": 0,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795532,
@@ -1581,10 +1581,10 @@
       "away": "Brentford",
       "home_id": "10260",
       "away_id": "9937",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 0,
+      "away_score": 4,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795530,
@@ -1595,10 +1595,10 @@
       "away": "Aston Villa",
       "home_id": "9902",
       "away_id": "10252",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 2,
+      "away_score": 2,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795528,
@@ -1609,10 +1609,10 @@
       "away": "Liverpool",
       "home_id": "8668",
       "away_id": "8650",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 1,
+      "away_score": 1,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795526,
@@ -1623,10 +1623,10 @@
       "away": "Newcastle United",
       "home_id": "10204",
       "away_id": "10261",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 0,
+      "away_score": 1,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795527,
@@ -1637,10 +1637,10 @@
       "away": "Hull City",
       "home_id": "9826",
       "away_id": "8667",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 2,
+      "away_score": 3,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795529,
@@ -1651,10 +1651,10 @@
       "away": "AFC Bournemouth",
       "home_id": "9879",
       "away_id": "8678",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 1,
+      "away_score": 2,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795534,
@@ -1665,10 +1665,10 @@
       "away": "Tottenham Hotspur",
       "home_id": "8472",
       "away_id": "8586",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 0,
+      "away_score": 2,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795525,
@@ -1679,10 +1679,10 @@
       "away": "Manchester City",
       "home_id": "9825",
       "away_id": "8456",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 2,
+      "away_score": 2,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795539,
@@ -1693,10 +1693,10 @@
       "away": "Ipswich Town",
       "home_id": "8669",
       "away_id": "9902",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 2,
+      "away_score": 0,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795538,
@@ -1707,10 +1707,10 @@
       "away": "Crystal Palace",
       "home_id": "8455",
       "away_id": "9826",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 2,
+      "away_score": 1,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795540,
@@ -1721,10 +1721,10 @@
       "away": "Nottingham Forest",
       "home_id": "8667",
       "away_id": "10203",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 1,
+      "away_score": 1,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795541,
@@ -1735,10 +1735,10 @@
       "away": "Sunderland",
       "home_id": "8650",
       "away_id": "8472",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 2,
+      "away_score": 1,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795542,
@@ -1749,10 +1749,10 @@
       "away": "Leeds United",
       "home_id": "8456",
       "away_id": "8463",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 2,
+      "away_score": 0,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795535,
@@ -1763,10 +1763,10 @@
       "away": "Brighton & Hove Albion",
       "home_id": "8678",
       "away_id": "10204",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 0,
+      "away_score": 0,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795536,
@@ -1777,10 +1777,10 @@
       "away": "Everton",
       "home_id": "10252",
       "away_id": "8668",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 2,
+      "away_score": 1,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795537,
@@ -1791,10 +1791,10 @@
       "away": "Arsenal",
       "home_id": "9937",
       "away_id": "9825",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 1,
+      "away_score": 1,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795543,
@@ -1805,10 +1805,10 @@
       "away": "Manchester United",
       "home_id": "10261",
       "away_id": "10260",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 2,
+      "away_score": 1,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795544,
@@ -1819,10 +1819,10 @@
       "away": "Fulham",
       "home_id": "8586",
       "away_id": "9879",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 1,
+      "away_score": 1,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795548,
@@ -1833,10 +1833,10 @@
       "away": "Liverpool",
       "home_id": "8455",
       "away_id": "8650",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 3,
+      "away_score": 0,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795545,
@@ -1847,10 +1847,10 @@
       "away": "Hull City",
       "home_id": "8678",
       "away_id": "8667",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 0,
+      "away_score": 2,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795546,
@@ -1861,10 +1861,10 @@
       "away": "Crystal Palace",
       "home_id": "10252",
       "away_id": "9826",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 3,
+      "away_score": 3,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795550,
@@ -1875,24 +1875,24 @@
       "away": "Ipswich Town",
       "home_id": "8463",
       "away_id": "9902",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 2,
+      "away_score": 1,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795551,
       "matchday": 14,
       "date": "2026-12-05",
-      "kickoff_utc": "2026-12-05T15:00:00+00:00",
+      "kickoff_utc": "2026-12-05T16:35:00+00:00",
       "home": "Manchester United",
       "away": "Coventry City",
       "home_id": "10260",
       "away_id": "8669",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 3,
+      "away_score": 1,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795553,
@@ -1903,10 +1903,10 @@
       "away": "Brighton & Hove Albion",
       "home_id": "10203",
       "away_id": "10204",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 0,
+      "away_score": 0,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795547,
@@ -1917,10 +1917,10 @@
       "away": "Manchester City",
       "home_id": "9937",
       "away_id": "8456",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 1,
+      "away_score": 1,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795549,
@@ -1931,10 +1931,10 @@
       "away": "Fulham",
       "home_id": "8668",
       "away_id": "9879",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 2,
+      "away_score": 2,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795552,
@@ -1945,10 +1945,10 @@
       "away": "Sunderland",
       "home_id": "10261",
       "away_id": "8472",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 0,
+      "away_score": 1,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795554,
@@ -1959,10 +1959,10 @@
       "away": "Arsenal",
       "home_id": "8586",
       "away_id": "9825",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 1,
+      "away_score": 1,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795559,

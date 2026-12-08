@@ -3,127 +3,127 @@
  "stat": "Distance per match",
  "unit": "km/match",
  "source": "https://data.fotmob.com/stats/47/season/36781/phys_tdc_team.json",
- "fetched_utc": "2026-11-24T11:19:05+00:00",
+ "fetched_utc": "2026-12-08T17:08:08+00:00",
  "teams": [
   {
    "team": "Arsenal",
    "team_id": "9825",
-   "km": 119.55,
-   "matches": 11
+   "km": 120.0,
+   "matches": 14
   },
   {
    "team": "Fulham",
    "team_id": "9879",
-   "km": 119.41,
-   "matches": 11
+   "km": 118.76,
+   "matches": 14
   },
   {
    "team": "Leeds United",
    "team_id": "8463",
-   "km": 117.87,
-   "matches": 11
-  },
-  {
-   "team": "AFC Bournemouth",
-   "team_id": "8678",
-   "km": 117.21,
-   "matches": 11
-  },
-  {
-   "team": "Ipswich Town",
-   "team_id": "9902",
-   "km": 117.01,
-   "matches": 11
+   "km": 118.45,
+   "matches": 14
   },
   {
    "team": "Brentford",
    "team_id": "9937",
-   "km": 116.92,
-   "matches": 11
+   "km": 117.37,
+   "matches": 14
   },
   {
-   "team": "Newcastle United",
-   "team_id": "10261",
-   "km": 116.32,
-   "matches": 11
+   "team": "AFC Bournemouth",
+   "team_id": "8678",
+   "km": 117.18,
+   "matches": 14
+  },
+  {
+   "team": "Ipswich Town",
+   "team_id": "9902",
+   "km": 117.02,
+   "matches": 14
   },
   {
    "team": "Brighton & Hove Albion",
    "team_id": "10204",
-   "km": 116.13,
-   "matches": 11
+   "km": 116.41,
+   "matches": 14
   },
   {
-   "team": "Hull City",
-   "team_id": "8667",
-   "km": 115.1,
-   "matches": 11
+   "team": "Newcastle United",
+   "team_id": "10261",
+   "km": 116.23,
+   "matches": 14
   },
   {
    "team": "Nottingham Forest",
    "team_id": "10203",
-   "km": 114.79,
-   "matches": 11
+   "km": 115.69,
+   "matches": 14
   },
   {
-   "team": "Sunderland",
-   "team_id": "8472",
-   "km": 114.31,
-   "matches": 11
-  },
-  {
-   "team": "Tottenham Hotspur",
-   "team_id": "8586",
-   "km": 114.16,
-   "matches": 11
+   "team": "Hull City",
+   "team_id": "8667",
+   "km": 115.55,
+   "matches": 14
   },
   {
    "team": "Chelsea",
    "team_id": "8455",
-   "km": 113.99,
-   "matches": 11
+   "km": 114.93,
+   "matches": 14
   },
   {
-   "team": "Coventry City",
-   "team_id": "8669",
-   "km": 113.6,
-   "matches": 11
-  },
-  {
-   "team": "Everton",
-   "team_id": "8668",
-   "km": 113.57,
-   "matches": 11
-  },
-  {
-   "team": "Aston Villa",
-   "team_id": "10252",
-   "km": 113.54,
-   "matches": 11
+   "team": "Tottenham Hotspur",
+   "team_id": "8586",
+   "km": 114.6,
+   "matches": 14
   },
   {
    "team": "Crystal Palace",
    "team_id": "9826",
-   "km": 113.52,
-   "matches": 11
+   "km": 114.59,
+   "matches": 14
+  },
+  {
+   "team": "Coventry City",
+   "team_id": "8669",
+   "km": 113.91,
+   "matches": 14
+  },
+  {
+   "team": "Aston Villa",
+   "team_id": "10252",
+   "km": 113.71,
+   "matches": 14
+  },
+  {
+   "team": "Sunderland",
+   "team_id": "8472",
+   "km": 113.4,
+   "matches": 14
   },
   {
    "team": "Manchester City",
    "team_id": "8456",
-   "km": 113.01,
-   "matches": 11
+   "km": 113.37,
+   "matches": 14
+  },
+  {
+   "team": "Everton",
+   "team_id": "8668",
+   "km": 113.11,
+   "matches": 14
   },
   {
    "team": "Manchester United",
    "team_id": "10260",
-   "km": 111.48,
-   "matches": 11
+   "km": 111.65,
+   "matches": 14
   },
   {
    "team": "Liverpool",
    "team_id": "8650",
-   "km": 111.12,
-   "matches": 11
+   "km": 110.7,
+   "matches": 14
   }
  ]
 }
