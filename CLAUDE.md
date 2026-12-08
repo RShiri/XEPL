@@ -33,10 +33,11 @@
   py epl_dashboard/build_match_details.py && py epl_dashboard/build_players.py \
     && py epl_dashboard/build_database.py && py epl_dashboard/build_shots.py \
     && py epl_dashboard/build_player_lab.py && py epl_dashboard/build_data.py \
+    && py epl_dashboard/build_team_pages.py && py epl_dashboard/build_player_pages.py \
     && py epl_dashboard/build_split.py
   git add -A && git commit -m "EPL 2026/27 data" && git push
   ```
-  Or just `py epl_dashboard/build_site.py`, which runs the same eight builders (render_missing
+  Or just `py epl_dashboard/build_site.py`, which runs the same ten builders (render_missing
   first, build_split last) in one call. **`build_split.py` must be the LAST step of every
   rebuild** — see the per-season bundles gotcha below; skipping it (or running it out of order)
   leaves the live site on the previous build even though `data.js`/`players.js`/`shots.js` look
@@ -173,6 +174,85 @@ re-derive the accent per fork rather than copying another sport's colour blindly
   excluded. Stored per match as `m.box = [home, away]`; `app.js renderBoxTable` averages made/allowed per
   team. WhoScored has no carry events, so dribble-free carries into the box aren't counted — the
   numbers run below Opta's "box entries". Needs `build_match_details.py` before `build_data.py`.
+- **Game state (Team Lab "Game state")** — `build_data._goal_timeline` stores `m.gt = {len, g:[[min, 0 home|1 away]]}`
+  from `matches_detail/<id>.js` goals (only when they add up to the final score); `app.js gameStateRows` turns it
+  into % of time leading / level / trailing, scored-first %, points won from behind and points dropped from ahead.
+  WhoScored minutes run through stoppage (45+2 = 47), so the clock is approximate around half-time.
+- **Team page (`team.html` + `team.js` + `team.css`, data `team_pages/<season>.js` from `build_team_pages.py`)** — opened
+  from the **Teams** tab cards and every team name in the Standings / Team Lab "When goals happen" tables;
+  URL `team.html#<season>/<Team>`. Formation = starting WhoScored position codes grouped into lines
+  (DR/DC/DL · DMC · MC/MR/ML/DMR/DML · AMx · FWx); probable XI = most used shape, each slot filled by whoever started
+  there most. **Roles on the XI come from average position, not the WhoScored code** (`build_team_pages.add_roles`):
+  each player's median touch per start (`matches_detail` `heat`) → `ap:[x,y]`; central midfielders (DMC/MC/AMC) are compared
+  with the other central XI players on the same line — 2.5+ deeper drops a level, 2.5+ higher climbs one; a pair only
+  splits one way (MC pair → holder marked DMC; DMC pair → runner marked MC). Wide players keep their code (winger
+  touches sit high and would skew the mean). `team.js renderXI` draws width from `ap` and lifts high full-backs. Strengths/weaknesses = metrics ranked 1..20 (top/bottom 3), sentences in both languages in `team.js M`.
+  Goal maps use the shooter's frame (x 100 = goal, y 100 = shooter's left); flank "allowed" is stored in the
+  defending club's own frame. `build_team_pages.py` reads data.js → run after `build_data.py`, before `build_split.py`
+  (whose `v` hash includes team_pages, and which versions team.html's assets).
+- **Club comparison page (`compare.html` + `compare.js` + `compare.css`)** — linked from the Teams tab call-out
+  (`#compareLink`, href set in `app.js renderTeams`) and the team page header (`#tpCompare`); URL `compare.html#<season>`.
+  Eight graphics: rank grid (every metric's 1..20 rank, `C` catalogue in compare.js: dir hi / lo / n = style, no good or
+  bad), one-metric strip, style map with presets (quadrant names are listed top-right, top-left, bottom-right,
+  bottom-left; "better" is always right / up, lower-is-better axes are flipped), position race (UCL band follows `uclSpots`: top 5 in 2024-25/2025-26, else top 4; last column = latest
+  matchday with ≥5 games played; games brought forward from later rounds count there), club v club, where they win the
+  ball (smoothed 12x8 `winGrid`), pass networks (`net`: XI at average position, links ≥1.5 passes/game, from
+  `matches_detail` `recv`), and rolling-5 xG form. Hebrew for JS-drawn labels keys off `data-site-lang` (brand.js),
+  not `lang`/`dir`.
+- **Comparison page, graphics 9–12** (same `compare.html`): game state (`gameState` {lead/level/trail: [mins, xgF/90, xgA/90]},
+  from `m.gt` + shot minutes), where they lose the ball (`lossGrid`, sorted by `ownLoss`), pass sonar (`sonar` 16 bins
+  [share %, avg m, completion %], bin 0 = forward, counter-clockwise = to the left) and goal dependence (scorer shares from
+  LL_PLAYERS). `pressShot` (high win → own shot within 10 s) and `ownLoss` (losses in own third, lower is better) are
+  in the press group of the rank grid.
+- **Player comparison page (`player_compare.html` + `player_compare.js`, styles in `compare.css`)** — linked from the
+  Players tab (`#playerCompareLink`) and the club comparison header; URL `player_compare.html#<season>/<Team @@ Player>`.
+  Position group = the code the player started in most (`team_pages` `ppos`, fallback `p.pos`): GK / CB / FB / CM / AM+wingers / FW.
+  FWL/FWR (WhoScored's wide forwards in a 4-3-3) count as wingers, only FW as a striker.
+  Percentiles are per group among players past the minutes floor (auto = 30% of the most minutes, 90..900). Player map
+  scatter, percentile pizza + 6 most similar (distance between percentile vectors), player v player, best 5 per position.
+  Each player also has `pctAll` (percentile v every outfield player): Player v player switches to it automatically when the
+  two are in different groups, and "Other positions" in the similar list uses it to find cross-position look-alikes.
+  Clicking a profile wedge or its label opens that stat's top 10 (`renderBoard`: same position or all outfield players,
+  the current player's own rank added below when outside the top 10; a row opens that player's profile).
+  Sections 5 (Season by season) and 6 (Finishing v xG) need every season: when they scroll near the screen the page
+  loads the other `data/<s>.js` + `team_pages/<s>.js` (`loadAllSeasons`), builds each season's pool (`poolFor`, cached)
+  and finds the player by WhoScored `pid` (name fallback; mid-season moves are summed). Role score = mean percentile over
+  `ROLE[group]`. Finishing uses `npg` v `npxg` with a 90% Poisson band (xG ± 1.645·√xG).
+- **Player profile additions (player_compare.js, 2026-12):**
+  - Keepers: `gk_prev` (goals prevented = xGOT faced − conceded, per 90) and `save_pct` are derived in `DER`, only for
+    `grp === "GK"`; keepers get their own KPI row, ROLE.GK and a column in "Best by position".
+  - KPI "rating" is labelled **WhoScored rating** (it is WhoScored's, not FotMob's). Under 900 minutes the profile shows a
+    "Small sample" chip (`SMALL`).
+  - Labels on the player map and finishing chart share `placer()` (box avoidance).
+  - Sections 5–6 read **`data/players_all.js`** (`window.LL_PSEASONS = {fields, seasons:{s:{crests, rows}}}`, ~0.4 MB,
+    `pos` already resolved from team_pages `ppos`), written by `build_split.py` (`_players_all`), instead of loading every
+    season bundle. `poolFor` uses the full LL_PLAYERS when loaded, else these rows.
+  - "Where they play / Passing partners / Form, match by match" read **`player_pages/<season>.js`**
+    (`build_player_pages.py`: 12x8 touch grid `h`, top-6 `to`/`fr` completed-pass partners, `f` = every appearance
+    [id, date, opp, home, started, mins, rating, g, a, xg, xa, gf, ga]), loaded when a profile opens. Run it after
+    build_data.py, before build_split.py (its `v` hash includes these files). Heat colour is scaled to the 95th-percentile
+    cell so corner-flag touches don't wash it out.
+  - "Download image" (`exportProfile`): the pizza SVG with computed styles inlined, drawn on a canvas; its text is redrawn
+    with `fillText` so the web fonts apply. Colours come from what is on screen (works in both designs).
+  - Player names link to the profile everywhere: `app.js pLink/profUrl` (Players table, leaders, Standouts, spotlight,
+    radar head, Player Lab "Full profile →") and `team.js profUrl` (XI dots, starters table).
+- **Club comparison 13–14:** set pieces (`renderSetPieces`, from LL_SHOTS: Corner / Set Piece / Free Kick, penalties apart,
+  xG for/against per game, share of non-penalty xG) and home v away (`renderHomeAway`, points per game dumbbell from
+  `LL_DATA.matches`).
+- **Style metrics come from the raw event files** (`style_metrics.py`, called per match by `build_team_pages.py`):
+  block height (avg x of ball wins), high ball wins (x ≥ 62), counter-press (% of open-play losses won back within 5 s
+  — counts only an explicit ball-winning action, so it runs low, ~9%), field tilt, possession (FotMob stat), long-ball %,
+  short goal kicks, aerial %, fouls, plus the ball-win grid. Raw files are git-ignored: a clone without them gets `null`
+  for these and the page leaves them out. Reading ~1,630 raw files makes `build_team_pages.py` take ~1.5 min.
+- **Team names are canonicalised to the schedule spine** (`build_match_details.team_name`, used by build_match_details and
+  build_players): the schedule's name for the match by FotMob id, else an accent-folded match to a schedule name, so
+  one club never splits in two across the Team Lab / Player Lab / team pages. The fold only strips punctuation and
+  accents, so "Manchester United" / "Manchester City" stay apart.
+- **XEPL has no `server.py` / Scraper button** — the team/player page builders are wired into `build_site.py` and
+  `renderer._refresh_web_dashboard_db` only (XLALIGA also lists them in `server.py REBUILD_STEPS`).
+- **Ported pages use the purple accent** — every lime (`#d7ff3a`, `rgba(215,255,58,…)`, `--hatch-lime`) from
+  XLALIGA became `#a855f7` / `rgba(168,85,247,…)` / `--hatch-accent`, and "green"/"ירוק" in the hints became
+  "purple"/"סגול"; the AM / "create" category colour is pink `#ff9ad5` (XLALIGA's `#c58cff` is too close to the accent).
 - **Distance covered (Team Lab "avg km per game") is FotMob's team stat, not the scrape** — it's
   tracking data, so no WhoScored/Opta event ever carries it. `epl/fetch_team_stats.py --season <s>`
   finds the "distance" entry among the team stats in FotMob's league payload (falls back to guessed

@@ -98,9 +98,13 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
   }
+  // every player name links to their profile on the player comparison page
+  function profUrl(p) { return "player_compare.html#" + season + "/" + encodeURIComponent(p.team + " @@ " + p.name); }
+  function pLink(p, inner) { return '<a class="plink" href="' + esc(profUrl(p)) + '" title="Open the player profile">' + (inner == null ? esc(p.name) : inner) + "</a>"; }
   // One empty-state shape everywhere: what is missing + what to do about it.
-  function emptyHtml(title, action) {
-    return '<div class="empty"><b>' + esc(title) + "</b>" + (action ? "<span>" + esc(action) + "</span>" : "") + "</div>";
+  function emptyHtml(title, action, heTitle, heAction) {
+    return '<div class="empty"><b' + (heTitle ? ' data-he="' + esc(heTitle) + '"' : "") + ">" + esc(title) + "</b>" +
+      (action ? "<span" + (heAction ? ' data-he="' + esc(heAction) + '"' : "") + ">" + esc(action) + "</span>" : "") + "</div>";
   }
   function skeletonRows(n) {
     var out = '<div class="skeleton" aria-hidden="true">';
@@ -317,6 +321,27 @@
       return '<span class="fd f-' + r + '" title="' + r + '">' + r + "</span>";
     }).join("") + "</span>";
   }
+  /* ---- Teams: one card per club, each opening its team page (team.html, build_team_pages.py) ---- */
+  function teamPageUrl(team) { return "team.html#" + encodeURIComponent(season) + "/" + encodeURIComponent(team); }
+  function renderTeams() {
+    var host = document.getElementById("teamsGrid");
+    if (!host) return;
+    var cmp = document.getElementById("compareLink");
+    if (cmp) cmp.href = "compare.html#" + encodeURIComponent(season);
+    var pcl = document.getElementById("playerCompareLink");
+    if (pcl) pcl.href = "player_compare.html#" + encodeURIComponent(season);
+    var rows = (D.standings || []).slice();
+    if (!rows.length) { host.innerHTML = emptyHtml("No clubs yet this season", "", "עדיין אין קבוצות בעונה הזו", ""); return; }
+    host.innerHTML = rows.map(function (r) {
+      return '<a class="team-card" href="' + teamPageUrl(r.team) + '">' +
+        '<span class="tc-rank">' + r.rank + "</span>" + logoImg(r.team, "tc-crest") +
+        '<span class="tc-name">' + esc(r.team) + "</span>" +
+        '<span class="tc-line"><b>' + r.Pts + "</b> <span data-he=\"נק׳\">pts</span> · " + r.W + "-" + r.D + "-" + r.L +
+        " · " + r.GF + ":" + r.GA + "</span>" +
+        '<span class="tc-go" data-he="לדף הקבוצה ←">Team page →</span></a>';
+    }).join("");
+  }
+
   function renderStandings() {
     var host = document.getElementById("standings");
     var rows = D.standings || [];
@@ -325,7 +350,7 @@
     var body = rows.map(function (r) {
       return '<tr class="' + zoneOf(r.rank, total) + '">' +
         '<td class="pos">' + r.rank + "</td>" +
-        '<td class="team"><div class="team-cell">' + logoImg(r.team) + '<span class="nm">' + esc(r.team) + "</span></div></td>" +
+        '<td class="team"><a class="team-cell team-link" href="' + teamPageUrl(r.team) + '">' + logoImg(r.team) + '<span class="nm">' + esc(r.team) + "</span></a></td>" +
         "<td>" + r.P + "</td><td>" + r.W + "</td><td>" + r.D + "</td><td>" + r.L + "</td>" +
         "<td>" + r.GF + "</td><td>" + r.GA + "</td><td>" + (r.GD > 0 ? "+" + r.GD : r.GD) + "</td>" +
         '<td class="pts">' + r.Pts + "</td>" +
@@ -849,7 +874,7 @@
       if (!p) return "";
       var v = fmt ? fmt(p[key]) : p[key];
       return '<div class="stat"><div class="v accent">' + v + '</div><div class="k">' + label +
-        '<br><span style="color:var(--text)">' + esc(p.name) + "</span> · " + esc(p.team) + "</div></div>";
+        '<br><span style="color:var(--text)">' + pLink(p) + "</span> · " + esc(p.team) + "</div></div>";
     }
     wrap.innerHTML = top("g", "Top scorer") + top("a", "Most assists") +
       top("xg", "Highest xG", function (v) { return v.toFixed(2); }) +
@@ -861,7 +886,7 @@
     if (!PLAYERS.length) { host.innerHTML = emptyHtml("No player data yet", "Player stats appear once matches are deep-scraped."); return; }
     function rows(list, valFn, subFn, cls) {
       var html = list.slice(0, 8).map(function (p) {
-        return '<div class="fin-row"><div class="nm">' + logoImg(p.team) + "<span>" + esc(p.name) +
+        return '<div class="fin-row"><div class="nm">' + logoImg(p.team) + "<span>" + pLink(p) +
           '</span></div><div class="fin-stat">' + (subFn ? '<span class="sub">' + subFn(p) + "</span>" : "") +
           '<span class="lb-val ' + (cls || "") + '">' + valFn(p) + "</span></div></div>";
       }).join("");
@@ -1098,7 +1123,7 @@
       var sv = +spot[statKey] || 0, sz = sd ? (sv - mean) / sd : 0;
       var better = Math.min(99, Math.round(100 * rows.filter(function (p) { return (+p[statKey] || 0) < sv; }).length / n));
       setHTML("soSpotlight",
-        '<div class="so-spot"><span class="so-spot-tag">spotlight</span> <b>' + esc(spot.name) + "</b> (" + esc(spot.team) +
+        '<div class="so-spot"><span class="so-spot-tag">spotlight</span> <b>' + pLink(spot) + "</b> (" + esc(spot.team) +
         (spot.pos ? ", " + esc(spot.pos) : "") + ") — <b>" + soFmt(sv, dp) + "</b> " + esc(label.toLowerCase()) +
         ', <b style="color:' + (sz >= 0 ? "var(--good)" : "var(--bad)") + '">' + (sz >= 0 ? "+" : "") + sz.toFixed(1) +
         "σ</b> " + (sz >= 0 ? "over" : "below") + " average — better than <b>" + better + "%</b> of " +
@@ -1114,7 +1139,7 @@
     var maxZ = Math.max.apply(null, top.map(function (t) { return t.z; }).concat([0.001]));
     setHTML("soStandouts", '<div class="so-bars">' + top.map(function (t) {
       var pct = Math.max(2, 100 * t.z / maxZ), hot = t.z >= 2;
-      return '<div class="so-bar-row"><div class="nm">' + logoImg(t.p.team) + "<span>" + esc(t.p.name) + "</span></div>" +
+      return '<div class="so-bar-row"><div class="nm">' + logoImg(t.p.team) + "<span>" + pLink(t.p) + "</span></div>" +
         '<div class="so-bar-track"><div class="so-bar-fill" style="width:' + pct.toFixed(1) + "%;background:" + (hot ? "#a855f7" : "var(--accent-2)") + '"></div></div>' +
         '<div class="so-bar-val">' + soFmt(t.v, dp) + ' <span class="so-z">' + (t.z >= 0 ? "+" : "") + t.z.toFixed(1) + "σ</span></div></div>";
     }).join("") + "</div>");
@@ -1297,7 +1322,7 @@
     if (!pl) { host.innerHTML = '<p class="hint">No player matches "' + esc(soState.player) + '".</p>'; return; }
     var grp = soPosGroup(pl.pos);
     var grpLabel = { FWD: "attackers", MID: "midfielders", DEF: "defenders", GK: "goalkeepers", OTH: "outfield players" }[grp] || "peers";
-    host.innerHTML = '<div class="so-radar-head"><b>' + esc(pl.name) + "</b> · " + esc(pl.team) +
+    host.innerHTML = '<div class="so-radar-head"><b>' + pLink(pl) + "</b> · " + esc(pl.team) +
       (pl.pos ? " · " + esc(pl.pos) : "") + " — percentiles vs other " + grpLabel + " (450+ min)</div>" + radarSVG(pl);
   }
 
@@ -1498,7 +1523,8 @@
       var r = T[k]; r["for"] = r.f / r.mp; r.against = r.a / r.mp; r.net = r["for"] - r.against; return r;
     });
     if (!rows.length) {
-      host.innerHTML = emptyHtml("No box-entry data for this season yet", "It fills in as matches are deep-scraped.");
+      host.innerHTML = emptyHtml("No box-entry data for this season yet", "It fills in as matches are deep-scraped.",
+        "עדיין אין נתוני כניסות לרחבה לעונה הזו", "הם יתמלאו כשהמשחקים ייסרקו לעומק.");
       return;
     }
     rows.sort(function (a, b) {
@@ -1510,11 +1536,13 @@
       return "<div class='bar-track'><div class='bar-fill " + cls + "' style='left:0;right:auto;width:" +
         Math.max(3, v / maxF * 100).toFixed(1) + "%'></div></div>";
     }
-    var cols = [["team", "Team"], ["mp", "MP"], ["for", "Entries/g"], ["against", "Allowed/g"], ["net", "Net"]];
+    var cols = [["team", "Team", "קבוצה"], ["mp", "MP", "מש׳"], ["for", "Entries/g", "כניסות למשחק"],
+                ["against", "Allowed/g", "ספגה למשחק"], ["net", "Net", "נטו"]];
     var head = "<th>#</th>" + cols.map(function (c) {
       var arr = boxSort.key === c[0] ? (boxSort.dir < 0 ? " ▼" : " ▲") : "";
-      return '<th class="' + (c[0] === "team" ? "team" : "") + '" data-k="' + c[0] + '">' + c[1] + '<span class="arr">' + arr + "</span></th>";
-    }).join("") + "<th class='dist-bar'>Made · allowed</th>";
+      return '<th class="' + (c[0] === "team" ? "team" : "") + '" data-k="' + c[0] + '"><span data-he="' + esc(c[2]) + '">' + c[1] +
+        '</span><span class="arr">' + arr + "</span></th>";
+    }).join("") + "<th class='dist-bar'><span data-he='מבצעת · סופגת'>Made · allowed</span></th>";
     var body = rows.map(function (r, i) {
       return "<tr><td class='pos'>" + (i + 1) + "</td>" +
         '<td class="team"><div class="team-cell">' + logoImg(r.team) + '<span class="nm">' + esc(r.team) + "</span></div></td>" +
@@ -1530,6 +1558,166 @@
         if (boxSort.key === k) boxSort.dir *= -1;
         else { boxSort.key = k; boxSort.dir = (k === "team" || k === "against") ? 1 : -1; }
         renderBoxTable();
+      });
+    });
+  }
+  /* ---- Team Lab: game state — share of match time spent leading / level / trailing, plus points
+     won from losing positions and dropped from winning ones. Per-match goal timelines come from
+     build_data.py (m.gt = {len, g:[[minute, 0 home | 1 away], …]}, read from matches_detail). ---- */
+  var gsSort = { key: "lead", dir: -1 };
+  function gameStateRows() {
+    var T = {};
+    (D.matches || []).forEach(function (m) {
+      if (!m.played || !m.gt || !m.gt.len) return;
+      var lead = 0, draw = 0, trail = 0, t = 0, diff = 0, hiH = 0, loH = 0;   // all from the home side's view
+      m.gt.g.forEach(function (ev) {
+        var dur = Math.max(0, ev[0] - t);
+        if (diff > 0) lead += dur; else if (diff < 0) trail += dur; else draw += dur;
+        diff += ev[1] === 0 ? 1 : -1; t = Math.max(t, ev[0]);
+        hiH = Math.max(hiH, diff); loH = Math.min(loH, diff);
+      });
+      var rest = Math.max(0, m.gt.len - t);
+      if (diff > 0) lead += rest; else if (diff < 0) trail += rest; else draw += rest;
+      var ptsH = m.hs > m.as ? 3 : m.hs === m.as ? 1 : 0, ptsA = m.as > m.hs ? 3 : m.hs === m.as ? 1 : 0;
+      [[m.home, lead, trail, hiH > 0, loH < 0, ptsH], [m.away, trail, lead, loH < 0, hiH > 0, ptsA]].forEach(function (x) {
+        var r = T[x[0]] || (T[x[0]] = { team: x[0], mp: 0, len: 0, l: 0, d: 0, tr: 0, wasAhead: 0, wasBehind: 0, comeback: 0, dropped: 0, firstGoal: 0 });
+        r.mp++; r.len += m.gt.len; r.l += x[1]; r.tr += x[2]; r.d += m.gt.len - x[1] - x[2];
+        if (x[3]) { r.wasAhead++; r.dropped += 3 - x[5]; }
+        if (x[4]) { r.wasBehind++; r.comeback += x[5]; }
+      });
+      if (m.gt.g.length) T[m.gt.g[0][1] === 0 ? m.home : m.away].firstGoal++;
+    });
+    return Object.keys(T).map(function (k) {
+      var r = T[k];
+      r.lead = r.l / r.len * 100; r.level = r.d / r.len * 100; r.trail = r.tr / r.len * 100;
+      r.leadMin = r.l / r.mp; r.levelMin = r.d / r.mp; r.trailMin = r.tr / r.mp;
+      r.net = r.leadMin - r.trailMin;
+      r.first = r.firstGoal / r.mp * 100;
+      return r;
+    });
+  }
+  function renderGameStateTable() {
+    var host = document.getElementById("gsTable");
+    if (!host) return;
+    var rows = gameStateRows();
+    if (!rows.length) {
+      host.innerHTML = emptyHtml("No game-state data for this season yet", "It fills in as matches are deep-scraped.",
+        "עדיין אין נתוני מצב משחק לעונה הזו", "הם יתמלאו כשהמשחקים ייסרקו לעומק.");
+      return;
+    }
+    rows.sort(function (a, b) {
+      if (gsSort.key === "team") return gsSort.dir * a.team.localeCompare(b.team);
+      return gsSort.dir * (a[gsSort.key] - b[gsSort.key]) || a.team.localeCompare(b.team);
+    });
+    function m1(v) { return Math.round(v) + "′"; }
+    var cols = [
+      ["team", "Team", "", "קבוצה"], ["mp", "MP", "Matches with a goal timeline", "משחקים"],
+      ["lead", "Leading", "Share of match time spent ahead (minutes per game underneath)", "ביתרון"],
+      ["level", "Level", "Share of match time with the score level", "בתיקו"],
+      ["trail", "Trailing", "Share of match time spent behind", "בפיגור"],
+      ["net", "Net/g", "Minutes leading minus minutes trailing, per game", "נטו למשחק"],
+      ["first", "Scored 1st", "Share of games in which this team scored the first goal", "כבשה ראשונה"],
+      ["comeback", "Pts from behind", "Points won in games where the team was behind at some stage", "נק׳ מפיגור"],
+      ["dropped", "Pts dropped", "Points lost in games where the team was ahead at some stage", "נק׳ שאבדו מיתרון"]
+    ];
+    var head = "<th>#</th>" + cols.map(function (c) {
+      var arr = gsSort.key === c[0] ? (gsSort.dir < 0 ? " ▼" : " ▲") : "";
+      return '<th class="' + (c[0] === "team" ? "team" : "") + '" data-k="' + c[0] + '"' + (c[2] ? ' title="' + esc(c[2]) + '"' : "") +
+        "><span data-he=\"" + esc(c[3]) + '">' + c[1] + '</span><span class="arr">' + arr + "</span></th>";
+    }).join("") + "<th class='gs-bar-col'><span data-he='יתרון · תיקו · פיגור'>Lead · level · trail</span></th>";
+    var body = rows.map(function (r, i) {
+      var tip = esc(r.team) + ": leading " + r.lead.toFixed(0) + "%, level " + r.level.toFixed(0) + "%, trailing " + r.trail.toFixed(0) + "%";
+      return "<tr><td class='pos'>" + (i + 1) + "</td>" +
+        '<td class="team"><div class="team-cell">' + logoImg(r.team) + '<span class="nm">' + esc(r.team) + "</span></div></td>" +
+        "<td>" + r.mp + "</td>" +
+        "<td class='pts'>" + r.lead.toFixed(0) + "%<small class='gs-min'>" + m1(r.leadMin) + "</small></td>" +
+        "<td>" + r.level.toFixed(0) + "%<small class='gs-min'>" + m1(r.levelMin) + "</small></td>" +
+        "<td>" + r.trail.toFixed(0) + "%<small class='gs-min'>" + m1(r.trailMin) + "</small></td>" +
+        "<td><span class='delta " + (r.net >= 0 ? "pos" : "neg") + "'>" + (r.net >= 0 ? "+" : "−") + Math.abs(r.net).toFixed(0) + "′</span></td>" +
+        "<td>" + r.first.toFixed(0) + "%</td>" +
+        "<td title='" + r.wasBehind + " games behind at some stage'>" + r.comeback + "<small class='gs-min'>" + r.wasBehind + " g</small></td>" +
+        "<td title='" + r.wasAhead + " games ahead at some stage'>" + r.dropped + "<small class='gs-min'>" + r.wasAhead + " g</small></td>" +
+        "<td class='gs-bar-col'><div class='gs-bar' role='img' aria-label='" + tip + "' title='" + tip + "'>" +
+        "<i class='gs-lead' style='width:" + r.lead.toFixed(2) + "%'></i><i class='gs-level' style='width:" + r.level.toFixed(2) + "%'></i>" +
+        "<i class='gs-trail' style='width:" + r.trail.toFixed(2) + "%'></i></div></td></tr>";
+    }).join("");
+    var lg = rows.reduce(function (a, r) { return a + r.level * r.len; }, 0) / rows.reduce(function (a, r) { return a + r.len; }, 0);
+    host.innerHTML = "<table class='rank gs'><thead><tr>" + head + "</tr></thead><tbody>" + body + "</tbody></table>" +
+      "<p class='hint' style='margin:10px 12px' data-he-html='בממוצע הליגה, התוצאה שוויונית ב־<b>" + lg.toFixed(0) + "%</b> מזמן המשחק. הדקות מתחת לכל אחוז הן ממוצע למשחק.'>" +
+      "Across the league the score is level <b>" + lg.toFixed(0) + "%</b> of the time. The small figures under each share are minutes per game.</p>";
+    host.querySelectorAll("th[data-k]").forEach(function (th) {
+      th.addEventListener("click", function () {
+        var k = th.dataset.k;
+        if (gsSort.key === k) gsSort.dir *= -1;
+        else { gsSort.key = k; gsSort.dir = (k === "team" || k === "trail" || k === "dropped") ? 1 : -1; }
+        renderGameStateTable();
+      });
+    });
+  }
+  /* ---- Team Lab: goals per quarter-hour, every club (from m.gt). The same buckets feed the
+     "strong and weak minutes" chart on each team page (team.js). ---- */
+  var GT_BUCKETS = ["1-15", "16-30", "31-45", "46-60", "61-75", "76-90+"];
+  var gtSort = { mode: "for", key: "total", dir: -1 };
+  function renderGoalTimingTable() {
+    var host = document.getElementById("gtTable");
+    if (!host) return;
+    var T = {};
+    (D.matches || []).forEach(function (m) {
+      if (!m.played || !m.gt) return;
+      [m.home, m.away].forEach(function (t) { (T[t] = T[t] || { team: t, mp: 0, f: [0, 0, 0, 0, 0, 0], a: [0, 0, 0, 0, 0, 0] }).mp++; });
+      m.gt.g.forEach(function (ev) {
+        var b = Math.max(0, Math.min(5, Math.floor((Math.max(1, ev[0]) - 1) / 15)));
+        T[ev[1] === 0 ? m.home : m.away].f[b]++;
+        T[ev[1] === 0 ? m.away : m.home].a[b]++;
+      });
+    });
+    var rows = Object.keys(T).map(function (t) {
+      var r = T[t], v = gtSort.mode === "for" ? r.f : gtSort.mode === "against" ? r.a : r.f.map(function (x, i) { return x - r.a[i]; });
+      var o = { team: t, mp: r.mp, v: v, total: v.reduce(function (s, x) { return s + x; }, 0) };
+      v.forEach(function (x, i) { o["b" + i] = x; });
+      return o;
+    });
+    if (!rows.length) {
+      host.innerHTML = emptyHtml("No goal timelines for this season yet", "They fill in as matches are deep-scraped.",
+        "עדיין אין רצפי שערים לעונה הזו", "הם יתמלאו כשהמשחקים ייסרקו לעומק.");
+      return;
+    }
+    rows.sort(function (a, b) {
+      return gtSort.key === "team" ? gtSort.dir * a.team.localeCompare(b.team) : gtSort.dir * (a[gtSort.key] - b[gtSort.key]) || a.team.localeCompare(b.team);
+    });
+    var mx = Math.max.apply(null, [].concat.apply([], rows.map(function (r) { return r.v.map(Math.abs); }))) || 1;
+    var cols = [["team", "Team", "קבוצה"], ["mp", "MP", "מש׳"]].concat(GT_BUCKETS.map(function (b, i) { return ["b" + i, b + "′", b + "′"]; }), [["total", "Total", "סה״כ"]]);
+    var head = "<th>#</th>" + cols.map(function (c) {
+      var arr = gtSort.key === c[0] ? (gtSort.dir < 0 ? " ▼" : " ▲") : "";
+      return '<th class="' + (c[0] === "team" ? "team" : "") + '" data-k="' + c[0] + '"><span data-he="' + esc(c[2]) + '">' + c[1] + '</span><span class="arr">' + arr + "</span></th>";
+    }).join("");
+    function shade(x) {
+      var neg = gtSort.mode === "against" || (gtSort.mode === "net" && x < 0);
+      return "background:" + (neg ? "rgba(255,42,77," : "rgba(168,85,247,") + (0.06 + Math.abs(x) / mx * 0.5).toFixed(2) + ")";
+    }
+    function sgn(x) { return gtSort.mode === "net" && x > 0 ? "+" + x : String(x); }
+    var body = rows.map(function (r, i) {
+      return "<tr><td class='pos'>" + (i + 1) + "</td>" +
+        '<td class="team"><a class="team-cell team-link" href="' + teamPageUrl(r.team) + '">' + logoImg(r.team) + '<span class="nm">' + esc(r.team) + "</span></a></td>" +
+        "<td>" + r.mp + "</td>" + r.v.map(function (x) { return "<td class='gt-cell' style='" + shade(x) + "'>" + sgn(x) + "</td>"; }).join("") +
+        "<td class='pts'>" + sgn(r.total) + "</td></tr>";
+    }).join("");
+    host.innerHTML = "<table class='rank gt'><thead><tr>" + head + "</tr></thead><tbody>" + body + "</tbody></table>";
+    host.querySelectorAll("th[data-k]").forEach(function (th) {
+      th.addEventListener("click", function () {
+        var k = th.dataset.k;
+        if (gtSort.key === k) gtSort.dir *= -1; else { gtSort.key = k; gtSort.dir = k === "team" ? 1 : -1; }
+        renderGoalTimingTable();
+      });
+    });
+  }
+  function wireGoalTimingMode() {
+    var btns = document.querySelectorAll("#gtMode .seg-btn");
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.classList.toggle("active", x === b); });
+        gtSort.mode = b.dataset.m; gtSort.key = "total"; gtSort.dir = b.dataset.m === "against" ? 1 : -1;
+        renderGoalTimingTable();
       });
     });
   }
@@ -1606,7 +1794,10 @@
     var dist = D.distance, rows = (dist && dist.teams) || [];
     if (!rows.length) {
       host.innerHTML = emptyHtml("No distance data for this season yet",
-        "Run epl/fetch_team_stats.py --season " + season + " on a machine with FotMob access, then rebuild.");
+        "Distance is FotMob tracking data (not in the event scrape). It shows once epl/fetch_team_stats.py --season " + season +
+        " can reach FotMob and the dashboard is rebuilt.",
+        "עדיין אין נתוני מרחק ריצה לעונה הזו",
+        "מרחק ריצה הוא נתון מעקב של FotMob ולא חלק מנתוני האירועים. הוא יופיע אחרי ש־epl/fetch_team_stats.py יצליח לגשת ל־FotMob והדשבורד ייבנה מחדש.");
       return;
     }
     var kms = rows.map(function (r) { return r.km; });
@@ -1806,6 +1997,8 @@
     renderDbTeamTable();
     renderDistanceTable();
     renderBoxTable();
+    renderGameStateTable();
+    renderGoalTimingTable();
     var setHTML = function (id, h) { var e = document.getElementById(id); if (e) e.innerHTML = h; };
     var mapsHost = document.getElementById("tlMaps");
     if (!SHOTS.length) {
@@ -2134,7 +2327,7 @@
     var body = rows.map(function (p, i) {
       return "<tr><td class='pos'>" + (i + 1) + "</td>" +
         "<td class='team'><div class='team-cell'>" + photoImg(p) + logoImg(p.team) +
-          "<span class='nm-wrap'><span class='nm'>" + esc(p.name) + "</span><span class='sub'>" + esc(p.team) + "</span></span></div></td>" +
+          "<span class='nm-wrap'><span class='nm'>" + pLink(p) + "</span><span class='sub'>" + esc(p.team) + "</span></span></div></td>" +
         "<td>" + (p.mp || 0) + "</td><td>" + (p.g || 0) + "</td><td>" + (p.a || 0) + "</td>" +
         "<td>" + (p.npg != null ? p.npg : "–") + "</td>" +
         "<td>" + (p.xg != null ? p.xg.toFixed(2) : "–") + "</td><td>" + (p.xa != null ? p.xa.toFixed(2) : "–") + "</td>" +
@@ -2185,6 +2378,7 @@
     PLAYERS = PLAYERS_ALL[season] || [];
     renderOverview();
     renderStandings();
+    renderTeams();
     populateMatchdayFilter();
     renderMatches();
     renderPlayers();
@@ -2432,7 +2626,8 @@
     var pc = cmpName ? plFind(cmpTeam, cmpName) : null;
     document.getElementById("plSelectedHead").innerHTML =
       '<span class="pl-sel pl-sel-a">' + photoImg(main) + esc(main.name) + "</span>" +
-      (pc ? '<span class="pl-vs">vs</span><span class="pl-sel pl-sel-b">' + photoImg(pc) + esc(pc.name) + "</span>" : "");
+      (pc ? '<span class="pl-vs">vs</span><span class="pl-sel pl-sel-b">' + photoImg(pc) + esc(pc.name) + "</span>" : "") +
+      pLink(main, '<span data-he="פרופיל מלא ←">Full profile →</span>').replace('class="plink"', 'class="plink pl-prof"');
     function rtg(q) { return q.rating ? q.rating.toFixed(2) : "&ndash;"; }
     // Percentile pool matches the radar's: 450+ minutes so a two-game cameo doesn't skew the
     // scale, falling back to everyone if the season's too young for that floor to leave anyone.
@@ -2674,6 +2869,7 @@
       }).join("");
       sel.addEventListener("change", function () { season = sel.value; writeUrlState(); loadSeason(season, renderAll); });
     }
+    wireGoalTimingMode();
     // match filters
     mSearch = document.getElementById("mSearch");
     mStatus = document.getElementById("mStatus");
