@@ -32,3 +32,6 @@ epl/matches/20*/*.json
 # Scratch id lists written by the resilient scraper (harvest cache / gap-fill candidates)
 epl/matches/**/_*.txt
 epl_dashboard/matches_detail/.calibrated
+
+# WhoScored id cache (machine-local)
+epl/whoscored_ids.json
