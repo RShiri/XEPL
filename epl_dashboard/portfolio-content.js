@@ -52,7 +52,7 @@ window.RS_I18N = {
   "Standings": "טבלה", "Matches": "משחקים", "Players": "שחקנים", "Standouts": "בולטים",
   "Compare with": "השוואה עם", "Third team": "קבוצה שלישית", "Copy link": "העתקת קישור", "Link copied": "הקישור הועתק",
   "Copy a link that opens this player": "העתקת קישור שפותח את השחקן הזה",
-  "Team Lab": "מעבדת קבוצות", "Player Lab": "מעבדת שחקנים", "xG Analysis": "ניתוח xG",
+  "Team Lab": "מעבדת קבוצות", "Teams": "קבוצות", "Player Lab": "מעבדת שחקנים", "xG Analysis": "ניתוח xG",
   "Data": "נתונים", "Projection": "תחזית", "Season": "עונה",
   "Dashboard sections": "אזורי הדשבורד",
 
