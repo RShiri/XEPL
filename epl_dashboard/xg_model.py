@@ -82,7 +82,17 @@ def match_xg_map(match_data):
     within a match (~15% of EPL matches have two shots sharing one), so an eventId-keyed
     dict would hand colliding shots each other's xG. Every caller builds this map and
     iterates shots from the SAME match_data, so the id(ev) identities line up."""
-    return _XG.match_xg_by_id(match_data, league=_LEAGUE)
+    out = _XG.match_xg_by_id(match_data, league=_LEAGUE)
+    # A shot saved from FotMob alone (no WhoScored stream) has no assisting pass, big-chance
+    # flag or other context, so our model reads it as a much weaker chance. Use FotMob's own
+    # xG for that shot instead; WhoScored shots keep ours. Same rule as XLALIGA/XUCL.
+    for ev in match_data.get("events") or []:
+        if id(ev) not in out or ev.get("_source") != "fotmob":
+            continue
+        fm = ev.get("_fotmob") or {}
+        if fm.get("expectedGoals") is not None:
+            out[id(ev)] = round(float(fm["expectedGoals"]), 4)
+    return out
 
 
 def match_xgot_by_event(match_data):
@@ -106,8 +116,15 @@ def match_xgot_by_event(match_data):
     return out
 
 
+# Letters NFKD does not decompose, so encode("ASCII", "ignore") would DROP them
+# ("Martin Ødegaard" -> "Martin degaard", "Rasmus Højlund" -> "Rasmus Hjlund").
+_TRANSLIT = str.maketrans({"ø": "o", "Ø": "O", "æ": "ae", "Æ": "Ae", "œ": "oe", "Œ": "Oe",
+                           "ß": "ss", "ł": "l", "Ł": "L", "đ": "d", "Đ": "D", "ð": "d", "Ð": "D",
+                           "þ": "th", "Þ": "Th", "ı": "i", "ħ": "h", "Ħ": "H"})
+
+
 def ascii_name(name):
-    return unicodedata.normalize("NFKD", name or "").encode("ASCII", "ignore").decode("ASCII").strip()
+    return unicodedata.normalize("NFKD", (name or "").translate(_TRANSLIT)).encode("ASCII", "ignore").decode("ASCII").strip()
 
 
 def player_full_name(match_data, player_id):
