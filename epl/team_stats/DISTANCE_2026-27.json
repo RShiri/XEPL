@@ -3,7 +3,7 @@
  "stat": "Distance per match",
  "unit": "km/match",
  "source": "https://data.fotmob.com/stats/47/season/36781/phys_tdc_team.json",
- "fetched_utc": "2026-12-12T18:03:19+00:00",
+ "fetched_utc": "2026-12-12T20:54:28+00:00",
  "teams": [
   {
    "team": "Arsenal",
@@ -14,19 +14,19 @@
   {
    "team": "Fulham",
    "team_id": "9879",
-   "km": 118.67,
+   "km": 118.62,
    "matches": 15
   },
   {
    "team": "Leeds United",
    "team_id": "8463",
-   "km": 118.59,
+   "km": 118.55,
    "matches": 15
   },
   {
    "team": "Brentford",
    "team_id": "9937",
-   "km": 117.62,
+   "km": 117.56,
    "matches": 15
   },
   {
@@ -38,13 +38,7 @@
   {
    "team": "Ipswich Town",
    "team_id": "9902",
-   "km": 116.99,
-   "matches": 15
-  },
-  {
-   "team": "Newcastle United",
-   "team_id": "10261",
-   "km": 116.46,
+   "km": 116.89,
    "matches": 15
   },
   {
@@ -52,6 +46,12 @@
    "team_id": "10204",
    "km": 116.41,
    "matches": 14
+  },
+  {
+   "team": "Newcastle United",
+   "team_id": "10261",
+   "km": 116.38,
+   "matches": 15
   },
   {
    "team": "Nottingham Forest",
@@ -64,6 +64,12 @@
    "team_id": "8667",
    "km": 115.55,
    "matches": 14
+  },
+  {
+   "team": "Chelsea",
+   "team_id": "8455",
+   "km": 115.21,
+   "matches": 15
   },
   {
    "team": "Tottenham Hotspur",
@@ -90,6 +96,12 @@
    "matches": 14
   },
   {
+   "team": "Manchester City",
+   "team_id": "8456",
+   "km": 113.52,
+   "matches": 15
+  },
+  {
    "team": "Sunderland",
    "team_id": "8472",
    "km": 113.4,
@@ -110,19 +122,7 @@
   {
    "team": "Liverpool",
    "team_id": "8650",
-   "km": 110.96,
-   "matches": 15
-  },
-  {
-   "team": "Chelsea",
-   "team_id": "8455",
-   "km": 109.66,
-   "matches": 15
-  },
-  {
-   "team": "Manchester City",
-   "team_id": "8456",
-   "km": 108.11,
+   "km": 110.92,
    "matches": 15
   }
  ]
