@@ -3,7 +3,7 @@
  "stat": "Distance per match",
  "unit": "km/match",
  "source": "https://data.fotmob.com/stats/47/season/36781/phys_tdc_team.json",
- "fetched_utc": "2026-12-11T18:48:15+00:00",
+ "fetched_utc": "2026-12-12T18:03:19+00:00",
  "teams": [
   {
    "team": "Arsenal",
@@ -14,20 +14,20 @@
   {
    "team": "Fulham",
    "team_id": "9879",
-   "km": 118.76,
-   "matches": 14
+   "km": 118.67,
+   "matches": 15
   },
   {
    "team": "Leeds United",
    "team_id": "8463",
-   "km": 118.45,
-   "matches": 14
+   "km": 118.59,
+   "matches": 15
   },
   {
    "team": "Brentford",
    "team_id": "9937",
-   "km": 117.37,
-   "matches": 14
+   "km": 117.62,
+   "matches": 15
   },
   {
    "team": "AFC Bournemouth",
@@ -38,19 +38,19 @@
   {
    "team": "Ipswich Town",
    "team_id": "9902",
-   "km": 117.02,
-   "matches": 14
+   "km": 116.99,
+   "matches": 15
+  },
+  {
+   "team": "Newcastle United",
+   "team_id": "10261",
+   "km": 116.46,
+   "matches": 15
   },
   {
    "team": "Brighton & Hove Albion",
    "team_id": "10204",
    "km": 116.41,
-   "matches": 14
-  },
-  {
-   "team": "Newcastle United",
-   "team_id": "10261",
-   "km": 116.23,
    "matches": 14
   },
   {
@@ -63,12 +63,6 @@
    "team": "Hull City",
    "team_id": "8667",
    "km": 115.55,
-   "matches": 14
-  },
-  {
-   "team": "Chelsea",
-   "team_id": "8455",
-   "km": 114.93,
    "matches": 14
   },
   {
@@ -102,12 +96,6 @@
    "matches": 14
   },
   {
-   "team": "Manchester City",
-   "team_id": "8456",
-   "km": 113.37,
-   "matches": 14
-  },
-  {
    "team": "Everton",
    "team_id": "8668",
    "km": 113.11,
@@ -122,8 +110,20 @@
   {
    "team": "Liverpool",
    "team_id": "8650",
-   "km": 110.7,
-   "matches": 14
+   "km": 110.96,
+   "matches": 15
+  },
+  {
+   "team": "Chelsea",
+   "team_id": "8455",
+   "km": 109.66,
+   "matches": 15
+  },
+  {
+   "team": "Manchester City",
+   "team_id": "8456",
+   "km": 108.11,
+   "matches": 15
   }
  ]
 }
