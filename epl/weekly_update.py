@@ -9,7 +9,7 @@ Steps (season auto-detected as the newest SCHEDULE_*.json on disk, i.e.
 whichever season is currently in progress):
     1. epl/build_schedule.py --season <season>   (FotMob sweep, no browser)
        + epl/fetch_team_stats.py --season <season> (FotMob team distance per match)
-    2. epl/backfill.py --season <season> --redo-partial  (WhoScored scrape of any
+    2. epl/backfill.py --season <season> --limit 10 --redo-partial  (WhoScored scrape of any
        newly-finished match, a retry of any saved from FotMob alone, and a
        full dashboard rebuild — see backfill.py)
     3. git add -A && git commit && git push          (only if something changed;
@@ -134,7 +134,7 @@ def main() -> None:
     # --redo-partial: every run also retries matches still saved from FotMob alone, so a
     # one-off WhoScored miss gets its pass/dribble maps, lineups and big-chance tags back
     # on the next run instead of staying thin for the rest of the season.
-    rc2 = _run([PY, "epl/backfill.py", "--season", season, "--redo-partial"])
+    rc2 = _run([PY, "epl/backfill.py", "--season", season, "--limit", "10", "--newest-first", "--redo-partial"])
 
     pushed = False
     push_note = ""
