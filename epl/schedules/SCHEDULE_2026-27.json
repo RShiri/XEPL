@@ -2,7 +2,7 @@
   "season": "2026-27",
   "competition": "Premier League",
   "fotmob_league_id": "47",
-  "generated_utc": "2026-12-13T19:00:51.138167+00:00",
+  "generated_utc": "2026-12-15T19:02:12.596086+00:00",
   "matches": [
     {
       "fotmob_id": 5795363,
@@ -2085,10 +2085,10 @@
       "away": "Manchester United",
       "home_id": "9826",
       "away_id": "10260",
-      "home_score": null,
-      "away_score": null,
-      "status": "L",
-      "finished": false
+      "home_score": 2,
+      "away_score": 1,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795560,
@@ -2099,10 +2099,10 @@
       "away": "Tottenham Hotspur",
       "home_id": "8667",
       "away_id": "8586",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 2,
+      "away_score": 0,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795567,
