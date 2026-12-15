@@ -10,6 +10,7 @@ other, so when you add an entry here, consider adding it there too.
 ## Platform updates & changes
 
 <!-- progress:platform -->
+- **2026-12-12** — Weekly update (2026-27): schedule rc=0, backfill rc=0, pushed=True, took 1247s
 - **2026-12-12** — Weekly update (2026-27): schedule rc=0, backfill rc=0, pushed=True, took 1332s
 - **2026-12-11** — Weekly update (2026-27): schedule rc=0, backfill rc=0, pushed=True, took 40s
 - **2026-12-08** — Weekly update (2026-27): schedule rc=0, backfill rc=0, pushed=True, took 28s

@@ -3,13 +3,13 @@
  "stat": "Distance per match",
  "unit": "km/match",
  "source": "https://data.fotmob.com/stats/47/season/36781/phys_tdc_team.json",
- "fetched_utc": "2026-12-12T20:54:28+00:00",
+ "fetched_utc": "2026-12-13T19:00:56+00:00",
  "teams": [
   {
    "team": "Arsenal",
    "team_id": "9825",
-   "km": 120.0,
-   "matches": 14
+   "km": 120.03,
+   "matches": 15
   },
   {
    "team": "Fulham",
@@ -32,8 +32,8 @@
   {
    "team": "AFC Bournemouth",
    "team_id": "8678",
-   "km": 117.18,
-   "matches": 14
+   "km": 117.09,
+   "matches": 15
   },
   {
    "team": "Ipswich Town",
@@ -44,8 +44,8 @@
   {
    "team": "Brighton & Hove Albion",
    "team_id": "10204",
-   "km": 116.41,
-   "matches": 14
+   "km": 116.66,
+   "matches": 15
   },
   {
    "team": "Newcastle United",
@@ -54,21 +54,21 @@
    "matches": 15
   },
   {
-   "team": "Nottingham Forest",
-   "team_id": "10203",
-   "km": 115.69,
-   "matches": 14
-  },
-  {
    "team": "Hull City",
    "team_id": "8667",
    "km": 115.55,
    "matches": 14
   },
   {
+   "team": "Nottingham Forest",
+   "team_id": "10203",
+   "km": 115.49,
+   "matches": 15
+  },
+  {
    "team": "Chelsea",
    "team_id": "8455",
-   "km": 115.21,
+   "km": 115.11,
    "matches": 15
   },
   {
@@ -81,43 +81,43 @@
    "team": "Crystal Palace",
    "team_id": "9826",
    "km": 114.59,
-   "matches": 14
+   "matches": 15
   },
   {
    "team": "Coventry City",
    "team_id": "8669",
-   "km": 113.91,
-   "matches": 14
+   "km": 113.97,
+   "matches": 15
   },
   {
    "team": "Aston Villa",
    "team_id": "10252",
-   "km": 113.71,
-   "matches": 14
+   "km": 113.86,
+   "matches": 15
   },
   {
    "team": "Manchester City",
    "team_id": "8456",
-   "km": 113.52,
+   "km": 113.43,
+   "matches": 15
+  },
+  {
+   "team": "Everton",
+   "team_id": "8668",
+   "km": 113.28,
    "matches": 15
   },
   {
    "team": "Sunderland",
    "team_id": "8472",
-   "km": 113.4,
-   "matches": 14
-  },
-  {
-   "team": "Everton",
-   "team_id": "8668",
-   "km": 113.11,
-   "matches": 14
+   "km": 113.18,
+   "matches": 15
   },
   {
    "team": "Manchester United",
    "team_id": "10260",
    "km": 111.65,
-   "matches": 14
+   "matches": 15
   },
   {
    "team": "Liverpool",
