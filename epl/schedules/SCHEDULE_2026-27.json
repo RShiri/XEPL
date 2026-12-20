@@ -2,7 +2,7 @@
   "season": "2026-27",
   "competition": "Premier League",
   "fotmob_league_id": "47",
-  "generated_utc": "2026-12-19T23:06:33.582907+00:00",
+  "generated_utc": "2026-12-20T23:06:42.388065+00:00",
   "matches": [
     {
       "fotmob_id": 5795363,
@@ -2183,10 +2183,10 @@
       "away": "Ipswich Town",
       "home_id": "10204",
       "away_id": "9902",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 4,
+      "away_score": 0,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795573,
@@ -2197,10 +2197,10 @@
       "away": "Everton",
       "home_id": "10203",
       "away_id": "8668",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 2,
+      "away_score": 1,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795574,
@@ -2211,10 +2211,10 @@
       "away": "Crystal Palace",
       "home_id": "8472",
       "away_id": "9826",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 2,
+      "away_score": 2,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795566,
@@ -2225,10 +2225,10 @@
       "away": "Manchester United",
       "home_id": "9825",
       "away_id": "10260",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 3,
+      "away_score": 2,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795569,
