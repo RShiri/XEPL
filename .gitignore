@@ -35,3 +35,7 @@ epl_dashboard/matches_detail/.calibrated
 
 # WhoScored id cache (machine-local)
 epl/whoscored_ids.json
+
+# half-written match file / "rebuild needed" mark (backfill.py)
+*.part
+.rebuild_pending
