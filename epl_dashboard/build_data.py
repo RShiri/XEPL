@@ -240,6 +240,11 @@ def build_matches(season, schedule):
             if xg_home is None or xg_away is None:
                 xg_home, xg_away = stats["xg"][0], stats["xg"][1]
 
+        # Postponed, abandoned or cancelled (schedule status "C"): never counts in the table,
+        # even when a rich file holds the events of an abandoned game.
+        cancelled = f.get("status") == "C" or bool(f.get("cancelled"))
+        if cancelled:
+            hs = as_ = None
         played = hs is not None and as_ is not None
         has_stats = stats["xg"][0] is not None or stats["shots"][0] is not None
         matches.append({
@@ -253,6 +258,7 @@ def build_matches(season, schedule):
             "hs": hs, "as": as_,
             "played": played,
             "upcoming": not played,
+            **({"cancelled": True} if cancelled else {}),
             "kickoff": f.get("kickoff_utc") or "",
             "has_stats": bool(has_stats),
             "has_events": has_events,
