@@ -3,7 +3,7 @@
  "stat": "Distance per match",
  "unit": "km/match",
  "source": "https://data.fotmob.com/stats/47/season/36781/phys_tdc_team.json",
- "fetched_utc": "2026-12-21T05:00:12+00:00",
+ "fetched_utc": "2026-12-22T07:07:13+00:00",
  "teams": [
   {
    "team": "Arsenal",
@@ -74,20 +74,14 @@
   {
    "team": "Chelsea",
    "team_id": "8455",
-   "km": 115.11,
-   "matches": 15
+   "km": 115.25,
+   "matches": 16
   },
   {
    "team": "Tottenham Hotspur",
    "team_id": "8586",
    "km": 114.59,
    "matches": 16
-  },
-  {
-   "team": "Aston Villa",
-   "team_id": "10252",
-   "km": 113.76,
-   "matches": 15
   },
   {
    "team": "Coventry City",
@@ -105,6 +99,12 @@
    "team": "Sunderland",
    "team_id": "8472",
    "km": 113.57,
+   "matches": 16
+  },
+  {
+   "team": "Aston Villa",
+   "team_id": "10252",
+   "km": 113.56,
    "matches": 16
   },
   {
