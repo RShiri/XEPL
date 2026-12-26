@@ -2,7 +2,7 @@
   "season": "2026-27",
   "competition": "Premier League",
   "fotmob_league_id": "47",
-  "generated_utc": "2026-12-26T16:48:08.993538+00:00",
+  "generated_utc": "2026-12-26T19:48:07.854236+00:00",
   "matches": [
     {
       "fotmob_id": 5795363,
@@ -2267,10 +2267,10 @@
       "away": "Sunderland",
       "home_id": "8668",
       "away_id": "8472",
-      "home_score": null,
-      "away_score": null,
-      "status": "L",
-      "finished": false
+      "home_score": 0,
+      "away_score": 2,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795579,
@@ -2281,10 +2281,10 @@
       "away": "Brighton & Hove Albion",
       "home_id": "9879",
       "away_id": "10204",
-      "home_score": null,
-      "away_score": null,
-      "status": "L",
-      "finished": false
+      "home_score": 0,
+      "away_score": 4,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795581,
@@ -2295,10 +2295,10 @@
       "away": "Brentford",
       "home_id": "9902",
       "away_id": "9937",
-      "home_score": null,
-      "away_score": null,
-      "status": "L",
-      "finished": false
+      "home_score": 0,
+      "away_score": 0,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795584,
@@ -2309,10 +2309,10 @@
       "away": "AFC Bournemouth",
       "home_id": "8586",
       "away_id": "8678",
-      "home_score": null,
-      "away_score": null,
-      "status": "L",
-      "finished": false
+      "home_score": 1,
+      "away_score": 0,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795580,
@@ -2323,10 +2323,10 @@
       "away": "Liverpool",
       "home_id": "8667",
       "away_id": "8650",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 1,
+      "away_score": 1,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795583,
