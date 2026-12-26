@@ -2,7 +2,7 @@
   "season": "2026-27",
   "competition": "Premier League",
   "fotmob_league_id": "47",
-  "generated_utc": "2026-12-26T19:48:07.854236+00:00",
+  "generated_utc": "2026-12-26T22:48:08.128482+00:00",
   "matches": [
     {
       "fotmob_id": 5795363,
@@ -2337,10 +2337,10 @@
       "away": "Manchester City",
       "home_id": "10261",
       "away_id": "8456",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 1,
+      "away_score": 2,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795576,
