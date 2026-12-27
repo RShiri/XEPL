@@ -2,7 +2,7 @@
   "season": "2026-27",
   "competition": "Premier League",
   "fotmob_league_id": "47",
-  "generated_utc": "2026-12-27T16:48:09.385364+00:00",
+  "generated_utc": "2026-12-27T19:48:07.693283+00:00",
   "matches": [
     {
       "fotmob_id": 5795363,
@@ -2365,10 +2365,10 @@
       "away": "Nottingham Forest",
       "home_id": "10260",
       "away_id": "10203",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 2,
+      "away_score": 0,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795577,
@@ -2381,7 +2381,7 @@
       "away_id": "9825",
       "home_score": null,
       "away_score": null,
-      "status": "N",
+      "status": "L",
       "finished": false
     },
     {
