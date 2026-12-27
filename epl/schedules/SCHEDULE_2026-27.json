@@ -2,7 +2,7 @@
   "season": "2026-27",
   "competition": "Premier League",
   "fotmob_league_id": "47",
-  "generated_utc": "2026-12-27T07:00:09.538202+00:00",
+  "generated_utc": "2026-12-27T16:48:09.385364+00:00",
   "matches": [
     {
       "fotmob_id": 5795363,
@@ -2351,10 +2351,10 @@
       "away": "Chelsea",
       "home_id": "8669",
       "away_id": "8455",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 1,
+      "away_score": 3,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795582,
