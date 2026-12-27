@@ -2,7 +2,7 @@
   "season": "2026-27",
   "competition": "Premier League",
   "fotmob_league_id": "47",
-  "generated_utc": "2026-12-27T19:48:07.693283+00:00",
+  "generated_utc": "2026-12-27T22:48:08.912358+00:00",
   "matches": [
     {
       "fotmob_id": 5795363,
@@ -2379,10 +2379,10 @@
       "away": "Arsenal",
       "home_id": "9826",
       "away_id": "9825",
-      "home_score": null,
-      "away_score": null,
-      "status": "L",
-      "finished": false
+      "home_score": 1,
+      "away_score": 1,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795590,
