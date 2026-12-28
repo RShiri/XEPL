@@ -3,13 +3,13 @@
  "stat": "Distance per match",
  "unit": "km/match",
  "source": "https://data.fotmob.com/stats/47/season/36781/phys_tdc_team.json",
- "fetched_utc": "2026-12-27T07:00:15+00:00",
+ "fetched_utc": "2026-12-28T21:10:15+00:00",
  "teams": [
   {
    "team": "Arsenal",
    "team_id": "9825",
-   "km": 120.31,
-   "matches": 16
+   "km": 120.38,
+   "matches": 17
   },
   {
    "team": "Leeds United",
@@ -62,20 +62,20 @@
   {
    "team": "Nottingham Forest",
    "team_id": "10203",
-   "km": 115.55,
-   "matches": 16
+   "km": 115.56,
+   "matches": 17
   },
   {
    "team": "Crystal Palace",
    "team_id": "9826",
-   "km": 115.29,
-   "matches": 16
+   "km": 115.45,
+   "matches": 17
   },
   {
    "team": "Chelsea",
    "team_id": "8455",
-   "km": 115.25,
-   "matches": 16
+   "km": 115.05,
+   "matches": 17
   },
   {
    "team": "Tottenham Hotspur",
@@ -98,8 +98,8 @@
   {
    "team": "Coventry City",
    "team_id": "8669",
-   "km": 113.64,
-   "matches": 16
+   "km": 113.6,
+   "matches": 17
   },
   {
    "team": "Sunderland",
@@ -108,16 +108,16 @@
    "matches": 17
   },
   {
+   "team": "Manchester United",
+   "team_id": "10260",
+   "km": 113.06,
+   "matches": 17
+  },
+  {
    "team": "Everton",
    "team_id": "8668",
    "km": 112.96,
    "matches": 17
-  },
-  {
-   "team": "Manchester United",
-   "team_id": "10260",
-   "km": 112.76,
-   "matches": 16
   },
   {
    "team": "Liverpool",
