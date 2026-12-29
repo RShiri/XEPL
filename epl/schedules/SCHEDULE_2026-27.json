@@ -2,7 +2,7 @@
   "season": "2026-27",
   "competition": "Premier League",
   "fotmob_league_id": "47",
-  "generated_utc": "2026-12-29T19:53:03.063433+00:00",
+  "generated_utc": "2026-12-29T22:48:06.817621+00:00",
   "matches": [
     {
       "fotmob_id": 5795363,
@@ -2393,10 +2393,10 @@
       "away": "Leeds United",
       "home_id": "8667",
       "away_id": "8463",
-      "home_score": null,
-      "away_score": null,
-      "status": "L",
-      "finished": false
+      "home_score": 0,
+      "away_score": 5,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795594,
@@ -2407,10 +2407,10 @@
       "away": "Brighton & Hove Albion",
       "home_id": "8586",
       "away_id": "10204",
-      "home_score": null,
-      "away_score": null,
-      "status": "L",
-      "finished": false
+      "home_score": 1,
+      "away_score": 1,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795588,
@@ -2421,10 +2421,10 @@
       "away": "Manchester City",
       "home_id": "8668",
       "away_id": "8456",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 0,
+      "away_score": 0,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795586,
