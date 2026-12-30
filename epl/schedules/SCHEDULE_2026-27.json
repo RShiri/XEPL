@@ -2,7 +2,7 @@
   "season": "2026-27",
   "competition": "Premier League",
   "fotmob_league_id": "47",
-  "generated_utc": "2026-12-30T07:00:09.072460+00:00",
+  "generated_utc": "2026-12-30T19:48:12.313440+00:00",
   "matches": [
     {
       "fotmob_id": 5795363,
@@ -2437,7 +2437,7 @@
       "away_id": "9937",
       "home_score": null,
       "away_score": null,
-      "status": "N",
+      "status": "L",
       "finished": false
     },
     {
@@ -2451,7 +2451,7 @@
       "away_id": "8678",
       "home_score": null,
       "away_score": null,
-      "status": "N",
+      "status": "L",
       "finished": false
     },
     {
@@ -2465,7 +2465,7 @@
       "away_id": "9825",
       "home_score": null,
       "away_score": null,
-      "status": "N",
+      "status": "L",
       "finished": false
     },
     {
@@ -2479,7 +2479,7 @@
       "away_id": "8472",
       "home_score": null,
       "away_score": null,
-      "status": "N",
+      "status": "L",
       "finished": false
     },
     {
@@ -2493,7 +2493,7 @@
       "away_id": "10203",
       "home_score": null,
       "away_score": null,
-      "status": "N",
+      "status": "L",
       "finished": false
     },
     {
