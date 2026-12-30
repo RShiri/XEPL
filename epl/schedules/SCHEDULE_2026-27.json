@@ -2,7 +2,7 @@
   "season": "2026-27",
   "competition": "Premier League",
   "fotmob_league_id": "47",
-  "generated_utc": "2026-12-30T19:48:12.313440+00:00",
+  "generated_utc": "2026-12-30T22:48:08.686421+00:00",
   "matches": [
     {
       "fotmob_id": 5795363,
@@ -2435,10 +2435,10 @@
       "away": "Brentford",
       "home_id": "8669",
       "away_id": "9937",
-      "home_score": null,
-      "away_score": null,
-      "status": "L",
-      "finished": false
+      "home_score": 1,
+      "away_score": 3,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795587,
@@ -2449,10 +2449,10 @@
       "away": "AFC Bournemouth",
       "home_id": "9826",
       "away_id": "8678",
-      "home_score": null,
-      "away_score": null,
-      "status": "L",
-      "finished": false
+      "home_score": 0,
+      "away_score": 2,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795589,
@@ -2463,10 +2463,10 @@
       "away": "Arsenal",
       "home_id": "9879",
       "away_id": "9825",
-      "home_score": null,
-      "away_score": null,
-      "status": "L",
-      "finished": false
+      "home_score": 1,
+      "away_score": 2,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795592,
@@ -2477,10 +2477,10 @@
       "away": "Sunderland",
       "home_id": "10260",
       "away_id": "8472",
-      "home_score": null,
-      "away_score": null,
-      "status": "L",
-      "finished": false
+      "home_score": 2,
+      "away_score": 0,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795593,
@@ -2491,10 +2491,10 @@
       "away": "Nottingham Forest",
       "home_id": "10261",
       "away_id": "10203",
-      "home_score": null,
-      "away_score": null,
-      "status": "L",
-      "finished": false
+      "home_score": 2,
+      "away_score": 2,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795585,
@@ -2507,7 +2507,7 @@
       "away_id": "8650",
       "home_score": null,
       "away_score": null,
-      "status": "N",
+      "status": "L",
       "finished": false
     },
     {
@@ -2521,7 +2521,7 @@
       "away_id": "8455",
       "home_score": null,
       "away_score": null,
-      "status": "N",
+      "status": "L",
       "finished": false
     },
     {
