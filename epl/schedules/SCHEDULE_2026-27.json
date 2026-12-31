@@ -2,7 +2,7 @@
   "season": "2026-27",
   "competition": "Premier League",
   "fotmob_league_id": "47",
-  "generated_utc": "2026-12-30T22:48:08.686421+00:00",
+  "generated_utc": "2026-12-31T01:48:09.829889+00:00",
   "matches": [
     {
       "fotmob_id": 5795363,
@@ -2505,10 +2505,10 @@
       "away": "Liverpool",
       "home_id": "10252",
       "away_id": "8650",
-      "home_score": null,
-      "away_score": null,
-      "status": "L",
-      "finished": false
+      "home_score": 2,
+      "away_score": 5,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795591,
@@ -2519,10 +2519,10 @@
       "away": "Chelsea",
       "home_id": "9902",
       "away_id": "8455",
-      "home_score": null,
-      "away_score": null,
-      "status": "L",
-      "finished": false
+      "home_score": 0,
+      "away_score": 4,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795600,
