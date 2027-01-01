@@ -2,7 +2,7 @@
   "season": "2026-27",
   "competition": "Premier League",
   "fotmob_league_id": "47",
-  "generated_utc": "2026-12-31T07:00:09.933605+00:00",
+  "generated_utc": "2027-01-01T22:48:10.187569+00:00",
   "matches": [
     {
       "fotmob_id": 5795363,
@@ -2533,10 +2533,10 @@
       "away": "Everton",
       "home_id": "8463",
       "away_id": "8668",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 3,
+      "away_score": 1,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795598,
