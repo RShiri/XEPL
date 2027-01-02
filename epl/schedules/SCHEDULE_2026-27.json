@@ -2,7 +2,7 @@
   "season": "2026-27",
   "competition": "Premier League",
   "fotmob_league_id": "47",
-  "generated_utc": "2027-01-02T16:57:00.819745+00:00",
+  "generated_utc": "2027-01-02T19:58:28.026135+00:00",
   "matches": [
     {
       "fotmob_id": 5795363,
@@ -2575,10 +2575,10 @@
       "away": "Crystal Palace",
       "home_id": "9937",
       "away_id": "9826",
-      "home_score": null,
-      "away_score": null,
-      "status": "L",
-      "finished": false
+      "home_score": 4,
+      "away_score": 4,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795601,
@@ -2631,10 +2631,10 @@
       "away": "Aston Villa",
       "home_id": "8678",
       "away_id": "10252",
-      "home_score": null,
-      "away_score": null,
-      "status": "N",
-      "finished": false
+      "home_score": 1,
+      "away_score": 1,
+      "status": "F",
+      "finished": true
     },
     {
       "fotmob_id": 5795599,
