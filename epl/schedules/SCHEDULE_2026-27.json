@@ -2,7 +2,7 @@
   "season": "2026-27",
   "competition": "Premier League",
   "fotmob_league_id": "47",
-  "generated_utc": "2027-01-02T07:00:11.528718+00:00",
+  "generated_utc": "2027-01-02T13:56:48.330829+00:00",
   "matches": [
     {
       "fotmob_id": 5795363,
@@ -2549,7 +2549,7 @@
       "away_id": "10260",
       "home_score": null,
       "away_score": null,
-      "status": "N",
+      "status": "L",
       "finished": false
     },
     {
