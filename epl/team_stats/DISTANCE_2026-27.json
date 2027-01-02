@@ -3,7 +3,7 @@
  "stat": "Distance per match",
  "unit": "km/match",
  "source": "https://data.fotmob.com/stats/47/season/36781/phys_tdc_team.json",
- "fetched_utc": "2026-12-31T07:00:16+00:00",
+ "fetched_utc": "2027-01-02T07:00:17+00:00",
  "teams": [
   {
    "team": "Arsenal",
@@ -14,8 +14,8 @@
   {
    "team": "Leeds United",
    "team_id": "8463",
-   "km": 119.25,
-   "matches": 18
+   "km": 119.35,
+   "matches": 19
   },
   {
    "team": "Fulham",
@@ -108,15 +108,15 @@
    "matches": 18
   },
   {
+   "team": "Everton",
+   "team_id": "8668",
+   "km": 113.07,
+   "matches": 19
+  },
+  {
    "team": "Manchester United",
    "team_id": "10260",
    "km": 112.96,
-   "matches": 18
-  },
-  {
-   "team": "Everton",
-   "team_id": "8668",
-   "km": 112.93,
    "matches": 18
   },
   {
